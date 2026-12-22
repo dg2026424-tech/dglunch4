@@ -1,11 +1,10 @@
 
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>당곡고 오늘의 급식 🍱</title>
+<title>당곡고 크리스마스 급식 🎄</title>
 
 <style>
 * {
@@ -15,162 +14,253 @@
 body {
     margin: 0;
     min-height: 100vh;
+    padding: 30px 16px;
     font-family: "Malgun Gothic", sans-serif;
-    color: #414052;
-    background:
-        radial-gradient(circle at 10% 15%, #ffcfdf 0 8%, transparent 8.5%),
-        radial-gradient(circle at 90% 25%, #c7f4e7 0 10%, transparent 10.5%),
-        radial-gradient(circle at 15% 85%, #ffe7a8 0 9%, transparent 9.5%),
-        linear-gradient(135deg, #fff5d9, #ffeaf2, #e4f8f0);
+    color: #39483e;
     overflow-x: hidden;
-    padding: 35px 16px;
+
+    background:
+        radial-gradient(circle at 10% 15%, #ffffff 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 25%, #ffffff 0 3px, transparent 4px),
+        radial-gradient(circle at 30% 70%, #ffffff 0 2px, transparent 3px),
+        linear-gradient(135deg, #123d32, #1c5945, #102f2b);
+
+    background-size: 100px 100px, 130px 130px,
+                     160px 160px, 100% 100%;
 }
 
-/* 둥둥 떠다니는 음식 */
-.floating {
+/* 🎄 크리스마스 전구 */
+.lights {
     position: fixed;
-    font-size: 35px;
-    opacity: .65;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 10;
     pointer-events: none;
-    animation: float 5s ease-in-out infinite;
-    z-index: 0;
 }
 
-.f1 { top: 12%; left: 5%; }
-.f2 { top: 30%; right: 5%; animation-delay: 1s; }
-.f3 { bottom: 15%; left: 7%; animation-delay: 2s; }
-.f4 { bottom: 30%; right: 8%; animation-delay: 1.5s; }
-.f5 { top: 65%; left: 45%; animation-delay: 3s; }
+.bulb {
+    width: 13px;
+    height: 19px;
+    border-radius: 50%;
+    animation: blink 1.5s infinite alternate;
+    box-shadow: 0 0 15px currentColor;
+}
+
+.bulb:nth-child(4n+1) {
+    background: #ff5252;
+    color: #ff5252;
+}
+
+.bulb:nth-child(4n+2) {
+    background: #ffe66d;
+    color: #ffe66d;
+    animation-delay: .4s;
+}
+
+.bulb:nth-child(4n+3) {
+    background: #5dffad;
+    color: #5dffad;
+    animation-delay: .8s;
+}
+
+.bulb:nth-child(4n) {
+    background: #65baff;
+    color: #65baff;
+    animation-delay: 1.1s;
+}
+
+@keyframes blink {
+    from {
+        opacity: .45;
+        transform: scale(.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* ❄️ 눈 내리기 */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 0;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10vh) translateX(0) rotate(0);
+        opacity: .2;
+    }
+    50% {
+        opacity: .9;
+    }
+    100% {
+        transform: translateY(110vh) translateX(70px) rotate(360deg);
+        opacity: .2;
+    }
+}
+
+/* 🎁 둥둥 떠다니는 장식 */
+.decoration {
+    position: fixed;
+    font-size: 38px;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 5s ease-in-out infinite;
+}
+
+.d1 { top: 15%; left: 4%; }
+.d2 { top: 28%; right: 5%; animation-delay: 1s; }
+.d3 { bottom: 17%; left: 6%; animation-delay: 2s; }
+.d4 { bottom: 28%; right: 6%; animation-delay: 1.5s; }
+.d5 { top: 65%; left: 45%; animation-delay: 3s; }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-10deg); }
-    50% { transform: translateY(-20px) rotate(10deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
 }
 
+/* 전체 컨테이너 */
 .container {
     max-width: 550px;
-    margin: 20px auto;
+    margin: 35px auto;
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
-/* 상단 제목 */
+/* 상단 */
 .header {
     text-align: center;
     margin-bottom: 28px;
+    color: white;
 }
 
 .logo {
     display: inline-block;
-    background: white;
-    padding: 15px 22px;
+    background: #fffaf0;
+    padding: 15px 23px;
     border-radius: 25px;
-    font-size: 45px;
-    box-shadow: 0 8px 0 #f4d5c4;
-    transform: rotate(-4deg);
+    font-size: 48px;
+    box-shadow: 0 8px 0 #c9a75b;
+    transform: rotate(-5deg);
 }
 
 .header h1 {
     font-size: 32px;
     margin: 22px 0 8px;
-    color: #58465d;
+    color: #fff8df;
+    text-shadow: 0 3px 8px #09291f;
     letter-spacing: -1px;
 }
 
 .header h1 span {
-    color: #fa829d;
+    color: #ffcf70;
 }
 
 .header p {
-    color: #8e8091;
+    color: #d8f3df;
     font-size: 14px;
     font-weight: bold;
 }
 
 /* 메인 카드 */
 .card {
-    background: rgba(255,255,255,.94);
-    border: 4px solid white;
+    background: rgba(255, 253, 244, .97);
+    border: 5px solid #ffffff;
     border-radius: 30px;
     padding: 25px;
-    box-shadow: 0 12px 35px rgba(117, 85, 111, .13);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .25);
 }
 
-/* 날짜 선택 */
+/* 날짜 */
 .date-label {
     font-weight: bold;
     font-size: 15px;
     margin-bottom: 10px;
     display: block;
+    color: #315b43;
 }
 
 .date-area {
     display: flex;
     gap: 9px;
-    align-items: center;
 }
 
 input[type="date"] {
     width: 100%;
     min-width: 0;
     padding: 13px;
-    border: 2px solid #f3dce8;
-    background: #fff9fc;
+    border: 2px solid #d6e8d8;
+    background: #f7fff7;
     border-radius: 14px;
-    color: #66566a;
+    color: #315b43;
     font-size: 15px;
     outline: none;
 }
 
 input:focus {
-    border-color: #fa92ac;
+    border-color: #d84d54;
 }
 
+/* 오늘 버튼 */
 .today-button {
     width: 100%;
     margin-top: 12px;
-    padding: 13px;
+    padding: 14px;
     border: none;
     border-radius: 14px;
-    background: #ffabc0;
+    background: linear-gradient(135deg, #c83e49, #e65d62);
     color: white;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 0 #ed8ba5;
+    box-shadow: 0 4px 0 #922b35;
     transition: .2s;
 }
 
 .today-button:hover {
-    transform: translateY(-2px);
-    background: #fa91ae;
+    transform: translateY(-3px);
+    background: #b82e3c;
 }
 
-/* 급식 메뉴 영역 */
+/* 메뉴 제목 */
 .menu-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-top: 28px;
     padding-bottom: 15px;
-    border-bottom: 2px dashed #f2dce8;
+    border-bottom: 2px dashed #d9b9a0;
 }
 
 .menu-header h2 {
     margin: 0;
     font-size: 21px;
+    color: #315b43;
 }
 
 .lunch-badge {
-    background: #b5eadb;
-    color: #428c76;
+    background: #c83e49;
+    color: white;
     border-radius: 20px;
     padding: 7px 14px;
     font-size: 12px;
     font-weight: bold;
 }
 
-/* 메뉴 */
+/* 메뉴 목록 */
 .menu-list {
     padding: 20px 0;
 }
@@ -179,8 +269,8 @@ input:focus {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #fff8ee;
-    border: 1px solid #f9ebd5;
+    background: #f5faef;
+    border: 1px solid #dcebd7;
     border-radius: 14px;
     padding: 13px 15px;
     margin-bottom: 10px;
@@ -192,12 +282,12 @@ input:focus {
 
 .menu-item:hover {
     transform: translateX(5px);
-    background: #fff0e0;
+    background: #eaf5e5;
 }
 
 .menu-item::before {
-    content: "🍴";
-    font-size: 19px;
+    content: "🎄";
+    font-size: 18px;
 }
 
 @keyframes appear {
@@ -213,13 +303,13 @@ input:focus {
 
 /* 칼로리 */
 .calorie {
-    background: linear-gradient(110deg, #fff0c9, #ffe3d9);
+    background: linear-gradient(110deg, #fff0cf, #ffe0d8);
     padding: 18px;
     border-radius: 17px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #a76b3f;
+    color: #a44b36;
     font-weight: bold;
 }
 
@@ -231,7 +321,7 @@ input:focus {
 .message {
     text-align: center;
     padding: 40px 10px;
-    color: #95899a;
+    color: #718276;
     line-height: 1.9;
 }
 
@@ -243,50 +333,101 @@ input:focus {
 .loading {
     text-align: center;
     padding: 40px 10px;
-    color: #e68aa7;
+    color: #c83e49;
     font-weight: bold;
-}
-
-.footer {
-    text-align: center;
-    margin-top: 25px;
-    font-size: 12px;
-    color: #9e8e9c;
-    line-height: 1.8;
 }
 
 .error {
     color: #d45c75;
 }
 
+/* 하단 */
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+    color: #e3f1df;
+    line-height: 1.9;
+}
+
+/* 모바일 */
 @media(max-width: 400px) {
-    .header h1 { font-size: 27px; }
-    .card { padding: 18px; }
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .decoration {
+        font-size: 27px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- 배경 장식 -->
-<div class="floating f1">🍙</div>
-<div class="floating f2">🍓</div>
-<div class="floating f3">🥐</div>
-<div class="floating f4">🍮</div>
-<div class="floating f5">🥑</div>
+<!-- 🎄 크리스마스 전구 -->
+<div class="lights">
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+    <span class="bulb"></span>
+</div>
+
+<!-- ❄️ 눈 내리는 효과 -->
+<script>
+for (let i = 0; i < 35; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 15 + 8) + "px";
+    snow.style.animationDuration = (Math.random() * 8 + 6) + "s";
+    snow.style.animationDelay = Math.random() * 10 + "s";
+
+    document.body.appendChild(snow);
+}
+</script>
+
+<!-- 🎅 배경 장식 -->
+<div class="decoration d1">🎅</div>
+<div class="decoration d2">🎁</div>
+<div class="decoration d3">⛄</div>
+<div class="decoration d4">🦌</div>
+<div class="decoration d5">⭐</div>
 
 <div class="container">
 
     <header class="header">
-        <div class="logo">🍱</div>
+        <div class="logo">🎄</div>
         <h1>오늘 뭐 먹지<span>?</span></h1>
-        <p>💗 당곡고등학교 맛있는 급식 시간 💗</p>
+        <p>❄️ 당곡고등학교 크리스마스 급식 ❄️</p>
     </header>
 
     <main class="card">
 
         <label class="date-label" for="mealDate">
-            🗓️ 오늘의 급식 날짜
+            🎁 오늘의 급식 날짜
         </label>
 
         <div class="date-area">
@@ -299,17 +440,20 @@ input:focus {
 
         <div class="menu-header">
             <h2>🍽️ 점심 메뉴</h2>
-            <span class="lunch-badge">☀️ 중식</span>
+            <span class="lunch-badge">🎄 중식</span>
         </div>
 
         <div id="mealResult">
-            <div class="loading">🍳 맛있는 급식 찾는 중...</div>
+            <div class="loading">
+                ❄️ 산타가 급식을 가져오는 중...
+            </div>
         </div>
 
     </main>
 
     <footer class="footer">
-        🍀 오늘도 맛있는 하루 보내세요! 🍀<br>
+        🎄 Merry Christmas! 🎄<br>
+        오늘도 따뜻하고 맛있는 하루 보내세요! ❤️<br>
         데이터 제공 : 나이스 교육정보 개방 포털<br>
         서울특별시교육청 · 당곡고등학교
     </footer>
@@ -366,9 +510,8 @@ function cleanMenu(menu) {
         .replace(/<[^>]*>/g, "");
 
     temp.innerHTML = text;
-    text = temp.value;
 
-    return text.split("\n")
+    return temp.value.split("\n")
         .map(item => item
             .replace(/\s*\(\s*\d+(?:\.\d+)*\s*\)\s*$/, "")
             .trim()
@@ -379,8 +522,9 @@ function cleanMenu(menu) {
 function showNoMeal() {
     result.innerHTML = `
         <div class="message">
-            <div class="icon">🥺</div>
+            <div class="icon">🎅</div>
             <strong>앗! 오늘은 급식이 없어요.</strong>
+            <div>산타도 쉬는 날인가 봐요! 🎄</div>
             <div>다른 날짜의 급식을 확인해 보세요!</div>
         </div>
     `;
@@ -388,7 +532,9 @@ function showNoMeal() {
 
 async function loadMeal(date) {
     result.innerHTML = `
-        <div class="loading">🍳 맛있는 급식 찾는 중...</div>
+        <div class="loading">
+            ❄️ 산타가 급식을 가져오는 중...
+        </div>
     `;
 
     const params = new URLSearchParams({
@@ -478,7 +624,7 @@ todayButton.addEventListener("click", () => {
 const today = getTodayKST();
 dateInput.value = today;
 loadMeal(today);
-
 </script>
+
 </body>
 </html>
